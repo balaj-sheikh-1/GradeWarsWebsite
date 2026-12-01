@@ -1,6 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#050806"/>
-  <rect x="6" y="7" width="20" height="5" rx="2.5" fill="#17b35c"/>
-  <rect x="6" y="14" width="15" height="5" rx="2.5" fill="#eef2f4"/>
-  <rect x="6" y="21" width="10" height="5" rx="2.5" fill="#8d979e"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="10" fill="#11402a"/>
+  <g fill="#f2efe2" transform="rotate(-18 32 33)">
+    <path d="M32 15 58 26 32 37 6 26Z"/>
+    <path d="M18 34.5 32 40.5 46 34.5V46C42 50 37 51.5 32 51.5S22 50 18 46Z"/>
+    <path d="M32 26 52 29.5V44" fill="none" stroke="#f2efe2" stroke-width="2.5"/>
+    <path d="M50 42H54L56 53H48Z"/>
+  </g>
 </svg>

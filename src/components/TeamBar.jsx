@@ -1,20 +1,20 @@
 import * as m from 'motion/react-m'
-import { useReducedMotion } from 'motion/react'
 import CountUp from './CountUp.jsx'
 import Crown from './Crown.jsx'
+import LiquidBar from './LiquidBar.jsx'
+import TeamBanner from './TeamBanner.jsx'
 
-const GROW_SECONDS = 1.4
+const FILL_SECONDS = 2.2
 
-export default function TeamBar({ team, place, delay, isLeader, isTied }) {
-  const reduceMotion = useReducedMotion()
-  const width = `${team.share * 100}%`
+const SUFFIXES = { 1: 'st', 2: 'nd', 3: 'rd' }
 
+export default function TeamBar({ team, place, delay, seed, isLeader, isTied }) {
   return (
     <m.li
       className={`team team--place-${place}${isLeader ? ' team--leader' : ''}`}
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay, duration: 0.5, ease: 'easeOut' }}
+      initial={{ opacity: 0, x: -32 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ delay, duration: 0.45, ease: 'easeOut' }}
     >
       <div className="team__rank">
         {isLeader && (
@@ -23,7 +23,7 @@ export default function TeamBar({ team, place, delay, isLeader, isTied }) {
             initial={{ opacity: 0, y: -28, scale: 1.8 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{
-              delay: delay + GROW_SECONDS * 0.7,
+              delay: delay + FILL_SECONDS * 0.7,
               type: 'spring',
               stiffness: 260,
               damping: 14,
@@ -35,33 +35,40 @@ export default function TeamBar({ team, place, delay, isLeader, isTied }) {
         <span>
           <span className="sr-only">Rank </span>
           {/* Nobody is ranked until at least one team has points. */}
-          {place === 'even' ? '–' : team.rank}
+          {place === 'even' ? (
+            '–'
+          ) : (
+            <>
+              {team.rank}
+              <span className="team__suffix">{SUFFIXES[team.rank] ?? 'th'}</span>
+            </>
+          )}
         </span>
       </div>
+
+      <TeamBanner name={team.name} />
 
       <div className="team__body">
         <div className="team__labels">
           <h2 className="team__name">{team.name}</h2>
           {isLeader && (
-            <span className="team__badge">{isTied ? 'Tied for the lead' : 'In the lead'}</span>
+            <span className="team__tag">{isTied ? 'Tied for the lead' : 'In the lead'}</span>
           )}
-          <p className="team__points">
-            <CountUp value={team.points} delay={delay} duration={GROW_SECONDS} />
-            <span className="team__unit"> pts</span>
-          </p>
         </div>
 
-        <div className="team__track" aria-hidden="true">
-          {team.points > 0 && (
-            <m.div
-              className="team__fill"
-              initial={{ width: reduceMotion ? width : '0%' }}
-              animate={{ width }}
-              transition={{ delay, duration: GROW_SECONDS, ease: [0.16, 1, 0.3, 1] }}
-            />
-          )}
-        </div>
+        <LiquidBar
+          share={team.share}
+          delay={delay}
+          duration={FILL_SECONDS}
+          isLeader={isLeader}
+          seed={seed}
+        />
       </div>
+
+      <p className="team__points">
+        <CountUp value={team.points} delay={delay} duration={FILL_SECONDS} />
+        <span className="team__unit"> pts</span>
+      </p>
     </m.li>
   )
 }

@@ -1,5 +1,6 @@
 import { domAnimation, LazyMotion, MotionConfig, useReducedMotion } from 'motion/react'
 import * as m from 'motion/react-m'
+import Countdown from './components/Countdown.jsx'
 import TeamBar from './components/TeamBar.jsx'
 import { rankTeams } from './lib/rankTeams.js'
 import data from './data/points.json'
@@ -32,6 +33,8 @@ function Board() {
           // Row size follows rank, so tied teams look identical.
           place={hasScores ? Math.min(team.rank, 5) : 'even'}
           delay={reduceMotion ? 0 : REVEAL_START + (teams.length - 1 - index) * REVEAL_STEP}
+          // Offsets each tube's waves so they don't move in lockstep.
+          seed={index * 1.7}
           isLeader={hasScores && team.rank === 1}
           isTied={leaderCount > 1}
         />
@@ -51,17 +54,16 @@ export default function App() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
           >
-            <h1 className="title">
-              <span className="title__silver">Grade</span>{' '}
-              <span className="title__green">Wars</span>
-            </h1>
-            <p className="subtitle">Team Standings</p>
+            <h1 className="title">Grade Wars</h1>
+            <p className="subtitle">Team standings</p>
           </m.header>
+
+          <Countdown to={data.countdownTo} />
 
           <Board />
 
           <footer className="footer">
-            Last updated <time dateTime={data.lastUpdated}>{lastUpdated}</time>
+            Scores last updated <time dateTime={data.lastUpdated}>{lastUpdated}</time>
           </footer>
         </main>
       </MotionConfig>
