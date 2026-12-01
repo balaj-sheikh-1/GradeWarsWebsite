@@ -117,16 +117,9 @@ html[data-theme='gradewars'] body::before {
   text-decoration: none;
 }
 
-.slot__detail,
-.slot__also {
+.slot__detail {
   margin-top: 0.3em;
   font-size: max(0.9rem, calc(var(--u) * 1.3));
-}
-
-.slot__also a {
-  color: inherit;
-  font-weight: 700;
-  text-underline-offset: 3px;
 }
 
 /* ---------- Countdown ---------- */

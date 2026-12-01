@@ -28,8 +28,7 @@ export function getSchedule(events, now) {
     next,
     countdown,
     finished,
-    sideNow: side && isLive(side, now) ? side : null,
-    // The all-week event, announced alongside the daily event it starts with.
+    // The all-week event also counts as "up next" if it starts the same day.
     sideNext:
       side && next && startOf(side) > now && side.start.slice(0, 10) === next.start.slice(0, 10)
         ? side

@@ -15,7 +15,7 @@ function describe(event, isCurrent) {
   return [day, ...extra].join(' · ')
 }
 
-function Slot({ label, event, isCurrent, also, countdown, now }) {
+function Slot({ label, event, isCurrent, countdown, now }) {
   return (
     <section className={`slot${isCurrent ? ' slot--current' : ''}`}>
       <div className="slot__text">
@@ -30,12 +30,6 @@ function Slot({ label, event, isCurrent, also, countdown, now }) {
         ) : (
           <p className="slot__empty">{isCurrent ? 'No activity right now' : 'No more activities'}</p>
         )}
-        {also && (
-          <p className="slot__also">
-            All week: <Link to={`/events/${also.slug}`}>{also.name}</Link>
-            {also.time && `, ${also.time.toLowerCase()}`}
-          </p>
-        )}
       </div>
       {countdown && <Countdown to={countdown.to} label={countdown.label} now={now} />}
     </section>
@@ -45,7 +39,7 @@ function Slot({ label, event, isCurrent, also, countdown, now }) {
 // "Happening now" and "Up next", switching on their own as the dates pass.
 export default function EventStatus() {
   const now = useNow()
-  const { current, next, countdown, finished, sideNow, sideNext } = getSchedule(events, now)
+  const { current, next, countdown, finished } = getSchedule(events, now)
 
   if (finished) {
     return <p className="status status--done">That&rsquo;s a wrap on Grade Wars!</p>
@@ -57,14 +51,12 @@ export default function EventStatus() {
         label="Happening now"
         event={current}
         isCurrent
-        also={sideNow}
         countdown={countdown?.on === 'current' ? countdown : null}
         now={now}
       />
       <Slot
         label="Up next"
         event={next}
-        also={sideNext}
         countdown={countdown?.on === 'next' ? countdown : null}
         now={now}
       />
