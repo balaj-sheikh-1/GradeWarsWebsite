@@ -20,13 +20,6 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(data.lastUpdated)) {
   fail('"lastUpdated" must look like "2026-11-30".')
 }
 
-if (
-  !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(data.countdownTo) ||
-  Number.isNaN(Date.parse(data.countdownTo))
-) {
-  fail('"countdownTo" must be a real date and time like "2026-12-03T00:00:00".')
-}
-
 if (!Array.isArray(data.teams) || data.teams.length === 0) {
   fail('"teams" must be a list with at least one team.')
 }

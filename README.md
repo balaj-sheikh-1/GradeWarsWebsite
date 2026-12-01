@@ -1,7 +1,31 @@
 # Grade Wars
 
-A leaderboard showing the points for the five Grade Wars teams: Grade 9s,
-Grade 10s, Grade 11s, Grade 12s and Teachers. Built with React and Vite.
+A leaderboard showing the points for the five Grade Wars teams (Grade 9s,
+Grade 10s, Grade 11s, Grade 12s and Teachers), with a page for each activity.
+Built with React and Vite.
+
+## Activities and schedule
+
+Activity details, dates and host councils are in
+[`src/data/events.js`](src/data/events.js). Edit that file to change a room,
+time or rule.
+
+Activities marked `locked: true` show only a "Coming soon" preview card. To
+open one, add its final `time`, `place`, `summary`, `games`, `rules` and
+`winning` (use the Bead Battle entry as the example; `winning` can be `null`),
+then remove `locked` and `teaser`. Pages do not unlock on their own, even on
+the day of the activity. This repository is public, so only add details that
+are final. Page colors for each council are in
+[`src/themes.css`](src/themes.css).
+
+The "Happening now" and "Up next" panels switch on their own, using the clock
+on the viewer's device. Each activity ends at 3:30 PM on its last day.
+Countdowns run to the end of Bead Battle, or to the start of the next event
+day when nothing is on. 5th Caller runs alongside the daily activities.
+
+To preview another date while running locally, add it to the address, for
+example `http://localhost:5173/?now=2026-12-08T12:00:00`. This does not work on
+the live site.
 
 ## Updating the points
 

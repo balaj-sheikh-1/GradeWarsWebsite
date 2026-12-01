@@ -1,0 +1,123 @@
+/* One block of colors per host council. Layout lives in index.css and pages.css. */
+
+/* Main Grade Wars colors, also used for Bead Battle (no single host council) */
+:root,
+[data-theme='gradewars'] {
+  --page-bg: #11402a;
+  --page-text: #f2efe2;
+  --nav-bg: #121513;
+  --nav-text: #f2efe2;
+  --nav-active-bg: #f2efe2;
+  --nav-active-text: #0a2819;
+  --band-bg: #121513;
+  --band-text: #f2efe2;
+  --band-rule: #bcc4bf;
+  --sheet-bg: #f2efe2;
+  --sheet-text: #121513;
+  --heading: #11402a;
+  --line: rgb(17 64 42 / 0.28);
+  --swatch: #bcc4bf;
+}
+
+/* SAC: green, black and white, on a mostly black page */
+[data-theme='sac'] {
+  --page-bg: #0c0f0d;
+  --page-text: #ffffff;
+  --nav-bg: #000000;
+  --nav-text: #ffffff;
+  --nav-active-bg: #1c9654;
+  --nav-active-text: #ffffff;
+  --band-bg: #147a43;
+  --band-text: #ffffff;
+  --band-rule: #ffffff;
+  --sheet-bg: #171c19;
+  --sheet-text: #ffffff;
+  --heading: #4fd08a;
+  --line: rgb(255 255 255 / 0.2);
+  --swatch: #1c9654;
+}
+
+/* Mentors: blue, black and white */
+[data-theme='mentors'] {
+  --page-bg: #12398a;
+  --page-text: #ffffff;
+  --nav-bg: #07090d;
+  --nav-text: #ffffff;
+  --nav-active-bg: #ffffff;
+  --nav-active-text: #12398a;
+  --band-bg: #07090d;
+  --band-text: #ffffff;
+  --band-rule: #5c93ff;
+  --sheet-bg: #ffffff;
+  --sheet-text: #0b0d12;
+  --heading: #1648b5;
+  --line: rgb(18 57 138 / 0.25);
+  --swatch: #3d7bf0;
+}
+
+/* ACA: paint-box blue, red, yellow and green on art paper */
+[data-theme='aca'] {
+  --page-bg: #f4ecd8;
+  --page-text: #1b1a18;
+  --nav-bg: #1b1a18;
+  --nav-text: #ffffff;
+  --nav-active-bg: #f5c02c;
+  --nav-active-text: #1b1a18;
+  --band-bg: #2355bd;
+  --band-text: #ffffff;
+  --band-rule: #f5c02c;
+  --sheet-bg: #fffdf6;
+  --sheet-text: #1b1a18;
+  --heading: #1b1a18;
+  --line: rgb(27 26 24 / 0.2);
+  --swatch: #f5c02c;
+  --paint-red: #d23c2e;
+  --paint-blue: #2355bd;
+  --paint-yellow: #f5c02c;
+  --paint-green: #2c8a4b;
+}
+
+/* AAC: green, white and black, on a mostly white page */
+[data-theme='aac'] {
+  --page-bg: #eef1ee;
+  --page-text: #0e120f;
+  --nav-bg: #0e120f;
+  --nav-text: #ffffff;
+  --nav-active-bg: #11713d;
+  --nav-active-text: #ffffff;
+  --band-bg: #ffffff;
+  --band-text: #0e120f;
+  --band-rule: #11713d;
+  --sheet-bg: #ffffff;
+  --sheet-text: #0e120f;
+  --heading: #11713d;
+  --line: rgb(14 18 15 / 0.18);
+  --swatch: #ffffff;
+}
+
+/* MUSICA: black and green */
+[data-theme='musica'] {
+  --page-bg: #000000;
+  --page-text: #e6f8ec;
+  --nav-bg: #000000;
+  --nav-text: #e6f8ec;
+  --nav-active-bg: #35d673;
+  --nav-active-text: #000000;
+  --band-bg: #000000;
+  --band-text: #35d673;
+  --band-rule: #35d673;
+  --sheet-bg: #090d0a;
+  --sheet-text: #e6f8ec;
+  --heading: #35d673;
+  --line: rgb(53 214 115 / 0.32);
+  --swatch: #35d673;
+}
+
+html[data-theme] {
+  background: var(--page-bg);
+}
+
+[data-theme='sac'],
+[data-theme='musica'] {
+  color-scheme: dark;
+}
