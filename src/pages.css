@@ -366,3 +366,128 @@ a:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Finished activities ---------- */
+
+.nav__done {
+  display: inline-block;
+  margin-left: 7px;
+  padding: 0 7px;
+  background: #1c7a48;
+  border: 1px solid #bcc4bf;
+  border-radius: 3px;
+  color: #fff;
+  font-size: 0.72em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  vertical-align: 0.1em;
+}
+
+/* The winners' green, with diagonal pennant stripes */
+.victory {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: min(10px, 1.2vh);
+  overflow: hidden;
+  padding: clamp(14px, 3vh, 44px) 16px clamp(24px, 4vh, 40px);
+  background: repeating-linear-gradient(
+      -45deg,
+      transparent 0 34px,
+      rgb(255 255 255 / 0.055) 34px 68px
+    )
+    #1c7a48;
+  border-bottom: 8px solid #bcc4bf;
+  color: #f4f2e9;
+  text-align: center;
+}
+
+.victory__prize {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.victory .crown {
+  width: clamp(44px, 8vh, 76px);
+  margin-bottom: 6px;
+  fill: #f4f2e9;
+  filter: drop-shadow(3px 4px 0 rgb(0 0 0 / 0.45));
+}
+
+.victory__banner {
+  transform-origin: 50% 6%;
+  animation: sway 4s ease-in-out infinite;
+}
+
+/* A white outline keeps the green banner visible on the green panel */
+.victory .banner {
+  display: block;
+  width: clamp(80px, 14vh, 160px);
+  filter: drop-shadow(0 0 2px #f4f2e9) drop-shadow(5px 7px 0 rgb(0 0 0 / 0.4));
+}
+
+.victory__cheer {
+  font-size: 1.3em;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.event .victory__team {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(2.6rem, min(11vw, 13vh), 6.5rem);
+  line-height: 1.05;
+  text-shadow: 0.06em 0.07em 0 #0a2819;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.victory__letter {
+  display: inline-block;
+}
+
+.victory__title {
+  padding: 0.2em 0.9em;
+  background: #f4f2e9;
+  box-shadow: 4px 4px 0 rgb(0 0 0 / 0.45);
+  color: #0a2819;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.8vw, 1.7rem);
+}
+
+.victory__again {
+  margin-top: 16px;
+  padding: 8px 18px;
+  background: transparent;
+  border: 2px solid currentcolor;
+  border-radius: 4px;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.95em;
+}
+
+.victory__again:hover {
+  background: rgb(0 0 0 / 0.22);
+}
+
+.victory__again:focus-visible {
+  outline: 3px solid #f4f2e9;
+  outline-offset: 3px;
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .victory__banner {
+    animation: none;
+  }
+}

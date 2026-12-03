@@ -32,6 +32,7 @@ export default function SiteNav() {
             <li key={event.slug}>
               <NavLink className="nav__tab" to={`/events/${event.slug}`}>
                 {event.tab}
+                {event.champion && <span className="nav__done">Completed</span>}
                 {event.locked && (
                   <>
                     <Lock />

@@ -1,6 +1,7 @@
 import * as m from 'motion/react-m'
 import { Link } from 'react-router'
 import ComingSoon from '../components/ComingSoon.jsx'
+import Victory from '../components/Victory.jsx'
 import { councils, events } from '../data/events.js'
 import useNow from '../hooks/useNow.js'
 import { getSchedule, getStatus } from '../lib/schedule.js'
@@ -55,7 +56,7 @@ function EventDetails({ event }) {
         </section>
       </div>
 
-      {event.winning && (
+      {event.winning && !event.champion && (
         <section className="event__winning">
           <h2>{event.slug === 'bead-battle' ? 'The finish' : 'Winning'}</h2>
           <p>{event.winning}</p>
@@ -103,6 +104,8 @@ export default function EventPage({ event }) {
             </p>
           )}
         </header>
+
+        {event.champion && <Victory event={event} />}
 
         {event.locked ? <ComingSoon event={event} /> : <EventDetails event={event} />}
 

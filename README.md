@@ -18,6 +18,10 @@ the day of the activity. This repository is public, so only add details that
 are final. Page colors for each council are in
 [`src/themes.css`](src/themes.css).
 
+When an activity is over, add `champion: 'Grade 10s'` (the winning team's name)
+to it. Its tab gets a "Completed" badge and its page congratulates the winners
+with confetti.
+
 The "Happening now" and "Up next" panels switch on their own, using the clock
 on the viewer's device. Each activity ends at 3:30 PM on its last day.
 Countdowns run to the end of Bead Battle, or to the start of the next event

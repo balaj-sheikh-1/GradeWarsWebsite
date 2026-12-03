@@ -4,6 +4,8 @@
 // Single-day events start at midnight and end after school (3:30 PM).
 // `theme` picks the page colors (see src/themes.css).
 // `sideEvent: true` marks something that runs alongside the daily activities.
+// `champion` is the winning team's name, added once an activity is over. It puts
+// a "Completed" badge on the tab and a celebration on the activity's page.
 //
 // `locked: true` shows a "Coming soon" preview card instead of the full page.
 // This file and the live site are public, so add `time`, `place`, `summary`,
@@ -26,6 +28,7 @@ export const events = [
     kicker: 'Lead-up activity',
     council: null,
     theme: 'gradewars',
+    champion: 'Grade 10s',
     start: '2026-11-30T00:00:00',
     end: '2026-12-03T15:30:00',
     date: 'Monday, November 30 to Thursday, December 3',

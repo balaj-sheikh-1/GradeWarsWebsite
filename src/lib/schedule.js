@@ -37,6 +37,7 @@ export function getSchedule(events, now) {
 }
 
 export function getStatus(event, schedule, now) {
+  if (event.champion) return 'Completed'
   if (now >= endOf(event)) return 'Finished'
   if (isLive(event, now)) return 'Happening now'
   if (event === schedule.next || event === schedule.sideNext) return 'Up next'
