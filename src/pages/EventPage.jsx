@@ -107,7 +107,11 @@ export default function EventPage({ event }) {
 
         {event.champion && <Victory event={event} />}
 
-        {event.locked ? <ComingSoon event={event} /> : <EventDetails event={event} />}
+        {event.locked ? (
+          <ComingSoon event={event} />
+        ) : (
+          event.summary && <EventDetails event={event} />
+        )}
 
         <nav className="pager" aria-label="Other activities">
           {previous && (

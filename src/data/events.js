@@ -6,6 +6,7 @@
 // `sideEvent: true` marks something that runs alongside the daily activities.
 // `champion` is the winning team's name, added once an activity is over. It puts
 // a "Completed" badge on the tab and a celebration on the activity's page.
+// A finished activity with no `summary` shows only the celebration.
 //
 // `locked: true` shows a "Coming soon" preview card instead of the full page.
 // This file and the live site are public, so add `time`, `place`, `summary`,
@@ -51,6 +52,19 @@ export const events = [
     winning: 'There may be a final duel between the people holding the most necklaces.',
   },
   {
+    slug: 'gradehoot',
+    name: 'GradeHoot',
+    tab: 'GradeHoot',
+    kicker: 'Day 2',
+    council: 'mentors',
+    theme: 'mentors',
+    champion: 'Grade 12s',
+    start: '2026-12-09T00:00:00',
+    end: '2026-12-09T15:30:00',
+    date: 'Wednesday, December 9',
+    shortDate: 'Wed, Dec 9',
+  },
+  {
     slug: 'mini-blitz',
     name: 'Mini Blitz',
     tab: 'Mini Blitz',
@@ -63,20 +77,6 @@ export const events = [
     shortDate: 'Tue, Dec 8',
     locked: true,
     teaser: 'A run of quick on-stage challenges where the grades go head-to-head.',
-  },
-  {
-    slug: 'family-feud',
-    name: 'Family Feud',
-    tab: 'Family Feud',
-    kicker: 'Day 2',
-    council: 'mentors',
-    theme: 'mentors',
-    start: '2026-12-09T00:00:00',
-    end: '2026-12-09T15:30:00',
-    date: 'Wednesday, December 9',
-    shortDate: 'Wed, Dec 9',
-    locked: true,
-    teaser: 'A high school take on the classic survey game show.',
   },
   {
     slug: 'pictionary',

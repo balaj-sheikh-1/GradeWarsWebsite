@@ -20,7 +20,7 @@ are final. Page colors for each council are in
 
 When an activity is over, add `champion: 'Grade 10s'` (the winning team's name)
 to it. Its tab gets a "Completed" badge and its page congratulates the winners
-with confetti.
+with confetti. If it has no `summary`, the page shows only that celebration.
 
 The "Happening now" and "Up next" panels switch on their own, using the clock
 on the viewer's device. Each activity ends at 3:30 PM on its last day.

@@ -10,7 +10,8 @@ export function getSchedule(events, now) {
   const main = events.filter((event) => !event.sideEvent)
   const side = events.find((event) => event.sideEvent) ?? null
 
-  const current = main.find((event) => isLive(event, now)) ?? null
+  // An activity with a champion is over, even if its day hasn't ended yet.
+  const current = main.find((event) => !event.champion && isLive(event, now)) ?? null
   const next = main.find((event) => startOf(event) > now) ?? null
   const finished = events.every((event) => now >= endOf(event))
 

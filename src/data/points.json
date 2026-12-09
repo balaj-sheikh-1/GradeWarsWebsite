@@ -1,10 +1,10 @@
 {
-  "lastUpdated": "2026-12-03",
+  "lastUpdated": "2026-12-09",
   "teams": [
     { "name": "Grade 9s", "points": 0 },
-    { "name": "Grade 10s", "points": 3 },
-    { "name": "Grade 11s", "points": 2 },
-    { "name": "Grade 12s", "points": 0 },
+    { "name": "Grade 10s", "points": 8 },
+    { "name": "Grade 11s", "points": 3 },
+    { "name": "Grade 12s", "points": 6 },
     { "name": "Teachers", "points": 0 }
   ]
 }
