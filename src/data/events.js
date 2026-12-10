@@ -75,8 +75,27 @@ export const events = [
     end: '2026-12-08T15:30:00',
     date: 'Tuesday, December 8',
     shortDate: 'Tue, Dec 8',
-    locked: true,
-    teaser: 'A run of quick on-stage challenges where the grades go head-to-head.',
+    time: 'Lunch',
+    place: 'Auditorium stage',
+    summary:
+      'Quick head-to-head challenges on stage, with players picked from the audience. SAC will MC and run the event.',
+    games: [
+      {
+        name: 'Action and speed',
+        text: 'Minute to Win It speed challenges and stacking competitions.',
+      },
+      {
+        name: 'Trivia and music',
+        text: 'Trivia questions, Finish the Lyric, Name That Song and Bang the Drum to the Beat.',
+      },
+    ],
+    rules: [
+      'Students are pulled from the audience at random to play on stage.',
+      'Individuals or groups go head-to-head to be first to finish the challenge or answer correctly.',
+      'Players may not interfere with other contestants.',
+    ],
+    winning:
+      'Each challenge win earns points. The grade with the highest score at the end wins the event.',
   },
   {
     slug: 'pictionary',
@@ -89,8 +108,22 @@ export const events = [
     end: '2026-12-10T15:30:00',
     date: 'Thursday, December 10',
     shortDate: 'Thu, Dec 10',
-    locked: true,
-    teaser: 'The grades face off in a drawing-and-guessing showdown.',
+    time: 'Lunch',
+    place: 'Auditorium',
+    summary:
+      'One artist from each grade draws a secret prompt while their grade races to guess it.',
+    games: [
+      {
+        name: 'Draw and guess',
+        text: 'Each round, a representative from every grade goes to the front and draws on their grade’s large whiteboard.',
+      },
+    ],
+    rules: [
+      'Each representative gets a secret prompt to draw.',
+      'Each grade guesses what its own representative is drawing.',
+      'Raise your hand and wait for the host to call on your team before guessing.',
+    ],
+    winning: 'The first team to guess its prompt correctly wins a point for that round.',
   },
   {
     slug: 'hungry-hippos',
@@ -103,8 +136,21 @@ export const events = [
     end: '2026-12-11T15:30:00',
     date: 'Friday, December 11',
     shortDate: 'Fri, Dec 11',
-    locked: true,
-    teaser: 'The classic board game, brought to life with real players.',
+    time: 'Time to be announced',
+    place: 'Gym',
+    summary: 'The board game, played life-size with partners, scooter boards and baskets.',
+    games: [
+      {
+        name: 'Collect the balls',
+        text: 'A pile of balls sits in the center. Partners work together to scoop up as many as they can.',
+      },
+    ],
+    rules: [
+      'One partner lies chest-down on a scooter board while the other holds their legs up.',
+      'The player on the board uses a basket to collect balls.',
+      'The standing partner moves them around.',
+    ],
+    winning: null,
   },
   {
     slug: 'fifth-caller',
@@ -116,9 +162,33 @@ export const events = [
     theme: 'musica',
     start: '2026-12-08T00:00:00',
     end: '2026-12-11T15:30:00',
-    date: 'Tuesday, December 8 to Friday, December 11',
+    date: 'Every day, Tuesday, December 8 to Friday, December 11',
     shortDate: 'Dec 8 – 11',
-    locked: true,
-    teaser: 'A name-that-song challenge running across the week.',
+    time: 'End of period 2',
+    place: 'In your period 2 class',
+    summary:
+      'A clip of a song plays at the end of period 2. Classes race to name it by phoning the office.',
+    games: [
+      {
+        name: 'Name that clip',
+        text: 'The clip could be a chorus, bridge, verse or another part of the song. The class that is the 5th to call with the correct song name and artist wins.',
+      },
+    ],
+    rules: [
+      'No devices may help with the answer, including Shazam and similar apps or sites.',
+      'The whole class must agree on an answer, then tell the teacher.',
+      'The teacher must make the call to the office.',
+    ],
+    winning:
+      'Each win earns 5 points for the winning class’s entire grade. For example, if a grade 12 period 2 class wins, all of grade 12 gets the points.',
+    extra: {
+      name: 'Tiebreaker',
+      when: 'If needed: Friday, December 11, at lunch in the auditorium',
+      rules: [
+        'A representative from each grade in the tiebreaker goes to the front of the stage.',
+        'Whitney Houston’s version of “I Will Always Love You” (originally by Dolly Parton) is played.',
+        'A representative who hits the drum right on the beat drop before the chorus earns their grade a final 10 points.',
+      ],
+    },
   },
 ]
