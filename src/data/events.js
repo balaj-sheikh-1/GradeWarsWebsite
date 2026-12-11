@@ -4,7 +4,8 @@
 // Single-day events start at midnight and end after school (3:30 PM).
 // `theme` picks the page colors (see src/themes.css).
 // `sideEvent: true` marks something that runs alongside the daily activities.
-// `champion` is the winning team's name, added once an activity is over. It puts
+// `champion` is the winning team's name, added once an activity is over (use a
+// list like ['Grade 10s', 'Teachers'] for a tie). It puts
 // a "Completed" badge on the tab and a celebration on the activity's page.
 // A finished activity with no `summary` shows only the celebration.
 //
@@ -71,6 +72,7 @@ export const events = [
     kicker: 'Day 2',
     council: 'aca',
     theme: 'aca',
+    champion: ['Grade 10s', 'Grade 12s', 'Teachers'],
     start: '2026-12-10T00:00:00',
     end: '2026-12-10T15:30:00',
     date: 'Thursday, December 10',
@@ -99,6 +101,7 @@ export const events = [
     kicker: 'Day 3',
     council: 'aac',
     theme: 'aac',
+    champion: ['Grade 10s', 'Grade 12s', 'Teachers'],
     start: '2026-12-11T00:00:00',
     end: '2026-12-11T15:30:00',
     date: 'Friday, December 11',

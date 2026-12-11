@@ -16,10 +16,12 @@ const spring = (delay, stiffness = 260, damping = 16) => ({
 export default function Victory({ event }) {
   const [round, setRound] = useState(0)
   const calm = useReducedMotion()
-  const team = event.champion
+  // A tie has several champions: `champion` is then a list of team names.
+  const teams = [event.champion].flat()
+  const tied = teams.length > 1
 
   return (
-    <section className="victory" aria-labelledby="victory-team">
+    <section className={`victory${tied ? ' victory--tied' : ''}`} aria-labelledby="victory-team">
       {!calm && <Confetti key={round} />}
 
       <m.div
@@ -35,8 +37,12 @@ export default function Victory({ event }) {
         >
           <Crown />
         </m.div>
-        <div className="victory__banner">
-          <TeamBanner name={team} />
+        <div className="victory__banners">
+          {teams.map((team) => (
+            <div className="victory__banner" key={team}>
+              <TeamBanner name={team} />
+            </div>
+          ))}
         </div>
       </m.div>
 
@@ -50,21 +56,23 @@ export default function Victory({ event }) {
       </m.p>
 
       <h2 className="victory__team" id="victory-team">
-        <span className="sr-only">{team}</span>
-        {/* Letters drop in one at a time */}
-        <span aria-hidden="true">
-          {[...team].map((letter, index) => (
-            <m.span
-              className="victory__letter"
-              key={index}
-              initial={{ opacity: 0, y: -50, scale: 1.6 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={spring(0.5 + index * 0.06, 420, 17)}
-            >
-              {letter === ' ' ? ' ' : letter}
-            </m.span>
-          ))}
-        </span>
+        <span className="sr-only">{teams.join(', ')}</span>
+        {/* Letters drop in one at a time, one team per line */}
+        {teams.map((team, row) => (
+          <span className="victory__line" aria-hidden="true" key={team}>
+            {[...team].map((letter, index) => (
+              <m.span
+                className="victory__letter"
+                key={index}
+                initial={{ opacity: 0, y: -50, scale: 1.6 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={spring(0.5 + row * 0.4 + index * 0.06, 420, 17)}
+              >
+                {letter === ' ' ? ' ' : letter}
+              </m.span>
+            ))}
+          </span>
+        ))}
       </h2>
 
       <m.p
@@ -73,7 +81,7 @@ export default function Victory({ event }) {
         animate={{ opacity: 1, scale: 1, rotate: -2.5 }}
         transition={spring(1.15)}
       >
-        {event.name} champions
+        {event.name} {tied ? 'co-champions' : 'champions'}
       </m.p>
 
       {!calm && (

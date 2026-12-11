@@ -19,7 +19,7 @@ are final. Page colors for each council are in
 [`src/themes.css`](src/themes.css).
 
 When an activity is over, add `champion: 'Grade 10s'` (the winning team's name)
-to it. Its tab gets a "Completed" badge and its page congratulates the winners
+to it (a list like `['Grade 10s', 'Teachers']` for a tie). Its tab gets a "Completed" badge and its page congratulates the winners
 with confetti. If it has no `summary`, the page shows only that celebration.
 
 The "Happening today" and "Up next" panels switch on their own, using the clock
