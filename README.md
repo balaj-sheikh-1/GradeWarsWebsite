@@ -22,7 +22,7 @@ When an activity is over, add `champion: 'Grade 10s'` (the winning team's name)
 to it. Its tab gets a "Completed" badge and its page congratulates the winners
 with confetti. If it has no `summary`, the page shows only that celebration.
 
-The "Happening now" and "Up next" panels switch on their own, using the clock
+The "Happening today" and "Up next" panels switch on their own, using the clock
 on the viewer's device. Each activity ends at 3:30 PM on its last day.
 Countdowns run to the end of Bead Battle, or to the start of the next event
 day when nothing is on. 5th Caller runs alongside the daily activities.
@@ -43,7 +43,7 @@ usually within a minute or two. Pages that are already open need a refresh to
 show the new points.
 
 The order, ranks, bar lengths and leader highlight are worked out
-automatically. Tied teams share a rank. Points must be whole numbers, 0 or
+automatically. Tied teams share a rank. Points must be whole or half numbers, 0 or
 higher, without quotes. If the file has a mistake, the Vercel build fails and
 the previous version of the site stays online. The build log says what to fix.
 

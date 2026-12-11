@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { animate, useReducedMotion } from 'motion/react'
 
-const format = (value) => Math.round(value).toLocaleString('en-US')
+// Points can include halves, so round to the nearest 0.5.
+const format = (value) => (Math.round(value * 2) / 2).toLocaleString('en-US')
 
 export default function CountUp({ value, delay, duration }) {
   const ref = useRef(null)

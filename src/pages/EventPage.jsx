@@ -10,7 +10,7 @@ function StatusTag({ event }) {
   const now = useNow()
   const status = getStatus(event, getSchedule(events, now), now)
 
-  return <p className={`event__status${status === 'Happening now' ? ' is-live' : ''}`}>{status}</p>
+  return <p className={`event__status${status === 'Happening today' ? ' is-live' : ''}`}>{status}</p>
 }
 
 function EventDetails({ event }) {

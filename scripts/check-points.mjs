@@ -32,8 +32,8 @@ for (const team of data.teams) {
   if (names.has(team.name)) fail(`"${team.name}" is listed twice.`)
   names.add(team.name)
 
-  if (!Number.isInteger(team.points) || team.points < 0) {
-    fail(`points for "${team.name}" must be a whole number, 0 or higher, without quotes.`)
+  if (!Number.isInteger(team.points * 2) || team.points < 0) {
+    fail(`points for "${team.name}" must be a whole or half number (like 3 or 2.5), 0 or higher, without quotes.`)
   }
 }
 

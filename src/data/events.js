@@ -65,43 +65,10 @@ export const events = [
     shortDate: 'Wed, Dec 9',
   },
   {
-    slug: 'mini-blitz',
-    name: 'Mini Blitz',
-    tab: 'Mini Blitz',
-    kicker: 'Day 2',
-    council: 'sac',
-    theme: 'sac',
-    start: '2026-12-08T00:00:00',
-    end: '2026-12-08T15:30:00',
-    date: 'Tuesday, December 8',
-    shortDate: 'Tue, Dec 8',
-    time: 'Lunch',
-    place: 'Auditorium stage',
-    summary:
-      'Quick head-to-head challenges on stage, with players picked from the audience. SAC will MC and run the event.',
-    games: [
-      {
-        name: 'Action and speed',
-        text: 'Minute to Win It speed challenges and stacking competitions.',
-      },
-      {
-        name: 'Trivia and music',
-        text: 'Trivia questions, Finish the Lyric, Name That Song and Bang the Drum to the Beat.',
-      },
-    ],
-    rules: [
-      'Students are pulled from the audience at random to play on stage.',
-      'Individuals or groups go head-to-head to be first to finish the challenge or answer correctly.',
-      'Players may not interfere with other contestants.',
-    ],
-    winning:
-      'Each challenge win earns points. The grade with the highest score at the end wins the event.',
-  },
-  {
     slug: 'pictionary',
     name: 'Pictionary',
     tab: 'Pictionary',
-    kicker: 'Day 3',
+    kicker: 'Day 2',
     council: 'aca',
     theme: 'aca',
     start: '2026-12-10T00:00:00',
@@ -129,7 +96,7 @@ export const events = [
     slug: 'hungry-hippos',
     name: 'Human Hungry Hungry Hippos',
     tab: 'Hungry Hippos',
-    kicker: 'Day 4',
+    kicker: 'Day 3',
     council: 'aac',
     theme: 'aac',
     start: '2026-12-11T00:00:00',
@@ -151,6 +118,39 @@ export const events = [
       'The standing partner moves them around.',
     ],
     winning: null,
+  },
+  {
+    slug: 'mini-blitz',
+    name: 'Mini Blitz',
+    tab: 'Mini Blitz',
+    kicker: 'Day 4',
+    council: 'sac',
+    theme: 'sac',
+    start: '2026-12-08T00:00:00',
+    end: '2026-12-08T15:30:00',
+    date: 'Tuesday, December 8',
+    shortDate: 'Tue, Dec 8',
+    time: 'Lunch',
+    place: 'Auditorium stage',
+    summary:
+      'Quick head-to-head challenges on stage, with players picked from the audience. SAC will MC and run the event.',
+    games: [
+      {
+        name: 'Action and speed',
+        text: 'Minute to Win It speed challenges and stacking competitions.',
+      },
+      {
+        name: 'Trivia and music',
+        text: 'Trivia questions, Finish the Lyric, Name That Song and Bang the Drum to the Beat.',
+      },
+    ],
+    rules: [
+      'Students are pulled from the audience at random to play on stage.',
+      'Individuals or groups go head-to-head to be first to finish the challenge or answer correctly.',
+      'Players may not interfere with other contestants.',
+    ],
+    winning:
+      'Each challenge win earns points. The grade with the highest score at the end wins the event.',
   },
   {
     slug: 'fifth-caller',

@@ -62,7 +62,7 @@ html[data-theme='gradewars'] body::before {
   padding: calc(var(--u) * 1.6) max(16px, calc(var(--u) * 2.5));
 }
 
-/* ---------- Happening now / Up next ---------- */
+/* ---------- Happening today / Up next ---------- */
 
 .status {
   display: grid;

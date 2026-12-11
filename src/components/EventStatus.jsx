@@ -28,7 +28,7 @@ function Slot({ label, event, isCurrent, countdown, now }) {
             <p className="slot__detail">{describe(event, isCurrent)}</p>
           </>
         ) : (
-          <p className="slot__empty">{isCurrent ? 'No activity right now' : 'No more activities'}</p>
+          <p className="slot__empty">{isCurrent ? 'No activity today' : 'No more activities'}</p>
         )}
       </div>
       {countdown && <Countdown to={countdown.to} label={countdown.label} now={now} />}
@@ -36,7 +36,7 @@ function Slot({ label, event, isCurrent, countdown, now }) {
   )
 }
 
-// "Happening now" and "Up next", switching on their own as the dates pass.
+// "Happening today" and "Up next", switching on their own as the dates pass.
 export default function EventStatus() {
   const now = useNow()
   const { current, next, countdown, finished } = getSchedule(events, now)
@@ -48,7 +48,7 @@ export default function EventStatus() {
   return (
     <div className="status">
       <Slot
-        label="Happening now"
+        label="Happening today"
         event={current}
         isCurrent
         countdown={countdown?.on === 'current' ? countdown : null}
